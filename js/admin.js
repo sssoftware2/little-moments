@@ -5,11 +5,13 @@
 
 let adminCurrentTab = "Messages";
 
-document.addEventListener("DOMContentLoaded", function () {
+function initializeAdminDashboard() {
 
   const adminSection = document.getElementById("adminSection");
 
-  if (!adminSection) return;
+  if (!adminSection || currentRole !== "admin" || !currentToken) {
+    return;
+  }
 
   let workspace = document.getElementById("adminWorkspace");
 
@@ -28,9 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <button type="button" data-tab="Users">Login Account</button>
     </div>
 
-    <div id="adminPanel" class="admin-panel">
-      <p>Select a section to manage.</p>
-    </div>
+    <div id="adminPanel" class="admin-panel"></div>
   `;
 
   workspace.querySelectorAll("[data-tab]").forEach(function(button) {
@@ -40,8 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   openAdminTab("Messages");
-});
-
+}
 
 /*************** OPEN ADMIN TAB ****************/
 
