@@ -50,10 +50,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // ADMIN LOGIN
         if (currentRole === "admin") {
-          showScreen("adminSection");
-          document.getElementById("adminStatus").textContent =
-            "You are logged in as Administrator.";
-        }
+  showScreen("adminSection");
+
+  document.getElementById("adminStatus").textContent =
+    "You are logged in as Administrator.";
+
+  if (typeof initializeAdminDashboard === "function") {
+    initializeAdminDashboard();
+  }
+}
 
         // GIRLFRIEND LOGIN
         else if (currentRole === "girlfriend") {
