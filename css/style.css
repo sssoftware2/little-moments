@@ -74,3 +74,34 @@
 .admin-record p {
   overflow-wrap: anywhere;
 }
+
+
+/* VIDEO GALLERY */
+
+.video-section {
+  margin: 35px auto;
+  width: 100%;
+}
+
+.video-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.video-gallery .gallery-item {
+  overflow: hidden;
+  background: rgba(255,255,255,0.9);
+  border-radius: 15px;
+  padding: 12px;
+}
+
+.video-gallery iframe {
+  border: none;
+  border-radius: 10px;
+}
+
+.video-gallery video {
+  border-radius: 10px;
+}
