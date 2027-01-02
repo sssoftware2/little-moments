@@ -147,7 +147,18 @@ function showScreen(screenId) {
 
 
 // LOGOUT
+// LOGOUT
 function logout() {
+
+  // Stop fireworks
+  if (typeof stopFireworks === "function") {
+    stopFireworks();
+  }
+
+  // Stop background music
+  if (typeof stopBackgroundMusic === "function") {
+    stopBackgroundMusic();
+  }
 
   if (!currentToken) {
     showScreen("loginSection");
