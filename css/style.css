@@ -105,3 +105,16 @@
 .video-gallery video {
   border-radius: 10px;
 }
+
+
+/* SCREEN VISIBILITY FIX */
+
+.hidden {
+  display: none !important;
+}
+
+.screen {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
