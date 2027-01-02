@@ -41,6 +41,7 @@ function loadSurpriseContent() {
 
       // Photo gallery
       renderGallery(data.gallery || []);
+      renderVideos(data.videos || []);
 
       // Optional background music
       if (data.musicUrl && typeof playBackgroundMusic === "function") {
@@ -270,5 +271,110 @@ function stopFireworks() {
       fireworksCanvas.height
     );
   }
+
+}
+
+
+/*************** VIDEO GALLERY ****************/
+
+function renderVideos(videos) {
+
+  const container = document.getElementById("videoContainer");
+
+  if (!container) return;
+
+  container.replaceChildren();
+
+  if (!Array.isArray(videos) || videos.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "Our special videos will appear here. ❤️";
+    container.appendChild(message);
+    return;
+  }
+
+  videos.forEach(function(video) {
+
+    if (!video || !video.videoUrl) return;
+
+    let url;
+
+    try {
+      url = new URL(video.videoUrl);
+
+      if (url.protocol !== "https:") return;
+
+    } catch (error) {
+      return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "gallery-item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = video.title || "Our Memory ❤️";
+
+    card.appendChild(heading);
+
+    // YouTube video support
+    let youtubeId = "";
+
+    if (
+      url.hostname === "youtube.com" ||
+      url.hostname === "www.youtube.com"
+    ) {
+      if (url.pathname === "/watch") {
+        youtubeId = url.searchParams.get("v") || "";
+      } else if (url.pathname.startsWith("/embed/")) {
+        youtubeId = url.pathname.split("/")[2] || "";
+      }
+    }
+
+    if (url.hostname === "youtu.be") {
+      youtubeId = url.pathname.slice(1);
+    }
+
+    if (/^[a-zA-Z0-9_-]{11}$/.test(youtubeId)) {
+
+      const iframe = document.createElement("iframe");
+
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + youtubeId;
+      iframe.title = video.title || "Special Video";
+      iframe.width = "100%";
+      iframe.height = "220";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+
+      card.appendChild(iframe);
+
+    } else if (/\.(mp4|webm|ogg)$/i.test(url.pathname)) {
+
+      const player = document.createElement("video");
+
+      player.src = url.href;
+      player.controls = true;
+      player.preload = "metadata";
+      player.playsInline = true;
+      player.style.width = "100%";
+
+      card.appendChild(player);
+
+    } else {
+
+      const link = document.createElement("a");
+
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Open Video ❤️";
+
+      card.appendChild(link);
+
+    }
+
+    container.appendChild(card);
+
+  });
 
 }
