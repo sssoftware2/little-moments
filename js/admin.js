@@ -139,6 +139,7 @@ function openAdminTab(tab) {
 
 /*************** CONNECT FORM ****************/
 
+
 function connectAdminForm() {
 
   const form = document.getElementById("adminForm");
@@ -149,7 +150,7 @@ function connectAdminForm() {
 
     event.preventDefault();
 
-    if (!currentToken) {
+    if (!currentToken || currentRole !== "admin") {
       showAdminMessage("Please login again.", true);
       return;
     }
@@ -194,38 +195,61 @@ function connectAdminForm() {
     submitButton.textContent = "Saving...";
 
     const runner = google.script.run
+
       .withSuccessHandler(function(response) {
 
         submitButton.disabled = false;
-        submitButton.textContent = "Save";
+        submitButton.textContent =
+          adminCurrentTab === "Users"
+            ? "Update Account"
+            : adminCurrentTab === "Gallery"
+              ? "Save Photo"
+              : adminCurrentTab === "Videos"
+                ? "Save Video"
+                : adminCurrentTab === "Settings"
+                  ? "Save Settings"
+                  : "Save Message";
 
         if (response && response.success) {
-          showAdminMessage(response.message || "Saved successfully.");
+
+          showAdminMessage(
+            response.message || "Saved successfully."
+          );
 
           form.reset();
+
           loadAdminRecords(adminCurrentTab);
 
         } else {
+
           showAdminMessage(
-            response.message || "Something went wrong.",
+            (response && response.message) ||
+            "Something went wrong.",
             true
           );
+
         }
 
       })
+
       .withFailureHandler(function(error) {
 
         submitButton.disabled = false;
-        submitButton.textContent = "Save";
+        submitButton.textContent = "Try Again";
 
-        showAdminMessage(error.message || "Server error.", true);
+        showAdminMessage(
+          (error && error.message) || "Server error.",
+          true
+        );
 
       });
 
     runner[serverFunction](currentToken, formData);
 
   });
+
 }
+
 
 
 /*************** LOAD RECORDS ****************/
