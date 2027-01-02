@@ -374,7 +374,13 @@ function renderAdminRecords(records, type) {
 
 /*************** DELETE RECORD ****************/
 
+
 function deleteAdminRecord(type, recordId) {
+
+  if (!currentToken || currentRole !== "admin") {
+    showAdminMessage("Please login again.", true);
+    return;
+  }
 
   if (!confirm("Are you sure you want to delete this record?")) {
     return;
@@ -388,7 +394,7 @@ function deleteAdminRecord(type, recordId) {
 
   const idField = idFields[type];
 
-  if (!idField) return;
+  if (!idField || !recordId) return;
 
   const record = {};
   record[idField] = recordId;
@@ -399,14 +405,16 @@ function deleteAdminRecord(type, recordId) {
 
       if (response && response.success) {
 
-        showAdminMessage(response.message);
+        showAdminMessage(
+          response.message || "Record deleted successfully."
+        );
 
         loadAdminRecords(type);
 
       } else {
 
         showAdminMessage(
-          response.message || "Delete failed.",
+          (response && response.message) || "Delete failed.",
           true
         );
 
@@ -416,7 +424,10 @@ function deleteAdminRecord(type, recordId) {
 
     .withFailureHandler(function(error) {
 
-      showAdminMessage(error.message || "Delete failed.", true);
+      showAdminMessage(
+        (error && error.message) || "Delete failed.",
+        true
+      );
 
     })
 
