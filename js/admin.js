@@ -262,14 +262,19 @@ function loadAdminRecords(type) {
 
 /*************** DISPLAY RECORDS ****************/
 
+
 function renderAdminRecords(records, type) {
 
   const container = document.getElementById("adminRecords");
 
   if (!container) return;
 
-  if (!records.length) {
-    container.innerHTML = "<p>No records available.</p>";
+  container.replaceChildren();
+
+  if (!Array.isArray(records) || records.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.textContent = "No records available.";
+    container.appendChild(emptyMessage);
     return;
   }
 
@@ -279,18 +284,24 @@ function renderAdminRecords(records, type) {
     Videos: "videoId"
   };
 
-  let html = '<div class="admin-record-list">';
+  const list = document.createElement("div");
+  list.className = "admin-record-list";
 
   records.forEach(function(record) {
 
-    const title =
+    const item = document.createElement("div");
+    item.className = "admin-record";
+
+    const title = document.createElement("strong");
+    title.textContent =
       record.title ||
       record.userId ||
       record.settingKey ||
       record.caption ||
       "Saved Record";
 
-    const description =
+    const description = document.createElement("p");
+    description.textContent =
       record.message ||
       record.imageUrl ||
       record.videoUrl ||
@@ -298,33 +309,31 @@ function renderAdminRecords(records, type) {
       record.status ||
       "";
 
-    html += `
-      <div class="admin-record">
-        <strong>${escapeAdminHTML(title)}</strong>
-        <p>${escapeAdminHTML(description)}</p>
-    `;
+    item.appendChild(title);
+    item.appendChild(description);
 
     if (idFields[type]) {
 
       const idField = idFields[type];
 
-      html += `
-        <button type="button"
-          onclick="deleteAdminRecord('${type}', '${escapeAdminHTML(record[idField])}')">
-          Delete
-        </button>
-      `;
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.textContent = "Delete";
 
+      deleteButton.addEventListener("click", function() {
+        deleteAdminRecord(type, record[idField]);
+      });
+
+      item.appendChild(deleteButton);
     }
 
-    html += "</div>";
+    list.appendChild(item);
 
   });
 
-  html += "</div>";
-
-  container.innerHTML = html;
+  container.appendChild(list);
 }
+
 
 
 /*************** DELETE RECORD ****************/
