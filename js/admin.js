@@ -230,34 +230,46 @@ function connectAdminForm() {
 
 /*************** LOAD RECORDS ****************/
 
+
+
 function loadAdminRecords(type) {
 
   const container = document.getElementById("adminRecords");
 
   if (!container) return;
 
-  container.innerHTML = "Loading records...";
+  container.textContent = "Loading records...";
 
   google.script.run
+
     .withSuccessHandler(function(response) {
 
       if (!response || !response.success) {
+
         container.textContent =
-          response.message || "Unable to load records.";
+          (response && response.message) ||
+          "Unable to load records.";
+
         return;
       }
 
       renderAdminRecords(response.records || [], type);
 
     })
+
     .withFailureHandler(function(error) {
 
-      container.textContent = error.message || "Loading failed.";
+      container.textContent =
+        (error && error.message) ||
+        "Loading failed.";
 
     })
+
     .adminGetRecords(currentToken, type);
 
 }
+
+
 
 
 /*************** DISPLAY RECORDS ****************/
