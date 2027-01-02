@@ -26,3 +26,51 @@
 #fireworksCanvas {
   max-width: 100%;
 }
+
+
+/* Admin Dashboard Workspace */
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.admin-tabs button,
+.admin-panel button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #d63384;
+  color: white;
+}
+
+.admin-panel input,
+.admin-panel textarea,
+.admin-panel select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.admin-panel textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-record {
+  padding: 15px;
+  margin: 12px 0;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.admin-record p {
+  overflow-wrap: anywhere;
+}
